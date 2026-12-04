@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EventSeat | Discover Events</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#17233b;background:#fff}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-size:25px;font-weight:bold;color:#17233b}
+.logo span{color:#315efb}
+nav a{margin-left:25px;text-decoration:none;color:#536078}
+.hero{padding:85px 9%;background:linear-gradient(120deg,#f3f6ff,#fff);display:flex;align-items:center;justify-content:space-between;gap:30px}
+.hero h1{font-size:55px;line-height:1.12;margin:15px 0}
+.hero h1 span{color:#315efb}
+.hero p{color:#65718a;line-height:1.8;max-width:450px}
+.kicker{color:#315efb;font-size:12px;font-weight:bold;letter-spacing:2px}
+.art{background:linear-gradient(145deg,#202c59,#6479c8,#ed9a83);height:280px;min-width:40%;border-radius:18px;display:grid;place-items:center;color:white;font-size:30px;text-align:center;padding:20px}
+button{background:#315efb;color:white;border:0;padding:14px 22px;border-radius:7px;cursor:pointer;font-weight:bold}
+section.events{padding:65px 9%}
+h2{font-size:34px}
+.card{border:1px solid #e6eaf2;border-radius:13px;padding:28px;display:flex;gap:25px;align-items:center;box-shadow:0 10px 30px #17233b0b}
+.date{background:#f0f3ff;color:#315efb;padding:17px;border-radius:10px;text-align:center;font-weight:bold}
+.date strong{display:block;font-size:30px}
+.info{flex:1}
+.info h3{font-size:23px;margin-bottom:8px}
+.info p,.muted{color:#68748a;line-height:1.6}
+.tag{color:#315efb;font-size:11px;font-weight:bold;letter-spacing:1px}
+footer{background:#f4f6fc;padding:30px 9%;display:flex;justify-content:space-between;color:#68748a}
+@media(max-width:650px){.hero{display:block;padding:55px 7%}.hero h1{font-size:40px}.art{margin-top:30px;min-width:100%;height:200px}.card{align-items:flex-start;flex-wrap:wrap}nav a{margin-left:10px}footer{gap:15px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Event<span>Seat</span></div>
+<nav><a href="#events">Events</a><a href="#about">About</a></nav>
+</header>
+<main>
+<div class="hero">
+<div>
+<div class="kicker">DISCOVER · CONNECT · EXPERIENCE</div>
+<h1>Find your next<br><span>great experience.</span></h1>
+<p>Discover exciting events, explore new experiences and find something worth looking forward to.</p>
+<button onclick="document.getElementById('events').scrollIntoView({behavior:'smooth'})">Explore Events →</button>
+</div>
+<div class="art">♪<br>LIVE EVENTS<br>MEMORABLE MOMENTS</div>
+</div>
+<section class="events" id="events">
+<div class="kicker">UPCOMING EVENT</div>
+<h2>Featured Event</h2>
+<div class="card">
+<div class="date"><strong>20</strong>DEC<br>2026</div>
+<div class="info">
+<div class="tag">MUSIC & CULTURE</div>
+<h3>City Lights Music Festival</h3>
+<p>Enjoy an evening of music, local artists, entertainment and great company.</p>
+<p class="muted">◷ 5:00 PM – 9:00 PM<br>⌖ Nellore, Andhra Pradesh, India</p>
+</div>
+<div>
+<strong>FREE ENTRY</strong><br><br>
+<button id="register" onclick="register()">Register Interest</button>
+</div>
+</div>
+<p class="muted" id="message">Sample event · 120 places displayed</p>
+</section>
+<section id="about" class="events">
+<div class="kicker">ABOUT EVENTSEAT</div>
+<h2>Make every event count.</h2>
+<p class="muted">EventSeat helps people discover events and explore experiences in one simple place.</p>
+</section>
+</main>
+<footer><div class="logo">Event<span>Seat</span></div><div>© 2026 EventSeat · Demo website</div></footer>
+<script>
+function register(){
+ document.getElementById('message').textContent=
+ 'Thank you! Your interest has been noted. This is a demonstration and not a confirmed booking.';
+ document.getElementById('register').textContent='Interest Noted';
+ document.getElementById('register').disabled=true;
+}
+</script>
+</body>
+</html>
