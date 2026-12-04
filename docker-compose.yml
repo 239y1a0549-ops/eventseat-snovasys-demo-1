@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: eventseat-postgres
+    environment:
+      POSTGRES_DB: eventseat
+      POSTGRES_USER: eventseat
+      POSTGRES_PASSWORD: eventseat_local_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - eventseat_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eventseat -d eventseat"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  eventseat_data:

@@ -1,0 +1,24 @@
+server:
+  port: ${PORT:8080}
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/eventseat}
+    username: ${DB_USERNAME:eventseat}
+    password: ${DB_PASSWORD:eventseat_local_password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+app:
+  jwt:
+    secret: ${JWT_SECRET:local-development-secret-key-change-before-deployment-123456}
+    expiration-minutes: 720
+  hold:
+    ttl-seconds: 120
